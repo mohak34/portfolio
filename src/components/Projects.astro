@@ -29,41 +29,32 @@ const projects = [
     forks: notifierStats.forks
   },
   {
-    title: "Agent Forge",
-    description: "Structured research with agent teams. Ask a question, watch the plan execute step-by-step with full tracing, web search, and source fetching. Every action is logged for transparency.",
-    tech: ["Python", "Multi-agent", "Web Search", "Docker"],
-    link: "https://github.com/mohak34/agent-forge"
+    title: "quadjax",
+    description: "Quadrotor reinforcement learning in JAX. Simulator and PPO written from scratch, thousands of drones training at once on one GPU. Flies through unseen forests from a depth camera and recovers from motor failure.",
+    tech: ["JAX", "Reinforcement Learning", "PPO", "MuJoCo"],
+    link: "https://github.com/mohak34/quadjax"
   },
   {
-    title: "Recall AI",
-    description: "On-device semantic search for images and PDFs that runs entirely on your phone. AI vision captions plus vector search with no cloud dependency. Built with React Native, Cactus SDK, and sqlite-vec.",
-    tech: ["React Native", "Expo", "On-device AI", "Vector Search"],
-    link: "https://github.com/mohak34/Recall-AI"
+    title: "FlightCause",
+    description: "Finds out why a drone crashed. Reads PX4 flight logs, reports timestamped faults like vibration, battery sag, and failsafes, and answers questions with plots as evidence.",
+    tech: ["Python", "PX4", "Robotics", "LLM"],
+    link: "https://github.com/mohak34/flightcause"
   },
   {
-    title: "Temporal Graph Networks",
-    description: "TGN with fixed and adaptive decay mechanisms for community detection and link prediction, achieving improved silhouette scores and MRR.",
-    tech: ["Graph Neural Networks", "PyTorch", "Social Network Analysis"],
-    link: "https://github.com/mohak34/CommDec-DBTA"
-  },
-  {
-    title: "Plastic Debris Detection",
-    description: "Geospatial ML pipeline using Attention U-Net for semantic segmentation of plastic debris in Sentinel-2 satellite imagery.",
-    tech: ["Satellite Imagery", "Semantic Segmentation", "U-Net", "Geospatial ML"],
-    link: "https://github.com/OmdenaAI/TriesteItalyChapter_PlasticDebrisDetection"
-  },
-  {
-    title: "Diabetic Retinopathy Analysis",
-    description: "Multi-task pipeline for DR severity classification and lesion segmentation using EfficientNetV2-S with 85.5% accuracy.",
-    tech: ["Medical Imaging", "Multi-task Learning", "EfficientNet", "PyTorch"],
-    link: "https://github.com/mohak34/Diabetic-Retinopathy"
-  },
-  {
-    title: "Indian Sign Language Recognition",
-    description: "Real-time translation of Indian Sign Language to text and speech using deep learning and MediaPipe.",
-    tech: ["Computer Vision", "Real-time Inference", "MediaPipe", "TensorFlow"],
-    link: "https://github.com/mohak34/IndianSignLanguage"
+    title: "What Survives Compression?",
+    description: "Distilling a medical vision-language model (CheXzero) into a ResNet-18 using only unlabeled chest X-rays. Keeps the teacher's AUROC with a 7.7x smaller image encoder.",
+    tech: ["PyTorch", "Knowledge Distillation", "Medical Imaging"],
+    link: "https://github.com/mohak34/medical-vlm-distillation"
   }
+];
+
+const moreProjects = [
+  { title: "Disputatio", description: "Two AI agents debate; a graph decides who won and remembers what worked.", link: "https://github.com/mohak34/disputatio" },
+  { title: "Agent Forge", description: "Structured research with agent teams, every step traced and logged.", link: "https://github.com/mohak34/agent-forge" },
+  { title: "Recall AI", description: "On-device semantic search for images and PDFs on your phone.", link: "https://github.com/mohak34/Recall-AI" },
+  { title: "Diabetic Retinopathy Analysis", description: "DR severity grading and lesion segmentation, 85.5% accuracy.", link: "https://github.com/mohak34/Diabetic-Retinopathy" },
+  { title: "Temporal Graph Networks", description: "Decay-based temporal attention for community detection and link prediction.", link: "https://github.com/mohak34/CommDec-DBTA" },
+  { title: "Plastic Debris Detection", description: "Attention U-Net segmentation of plastic debris in Sentinel-2 imagery.", link: "https://github.com/OmdenaAI/TriesteItalyChapter_PlasticDebrisDetection" }
 ];
 ---
 
@@ -111,6 +102,18 @@ const projects = [
         </a>
       ))}
     </div>
+    <h3 class="more-title">More</h3>
+    <ul class="more-list">
+      {moreProjects.map((project) => (
+        <li>
+          <a href={project.link} target="_blank" rel="noopener noreferrer" class="more-item">
+            <span class="more-name">{project.title}</span>
+            <span class="more-description">{project.description}</span>
+          </a>
+        </li>
+      ))}
+    </ul>
+    <a href="https://github.com/mohak34?tab=repositories" target="_blank" rel="noopener noreferrer" class="all-link">All projects on GitHub &rarr;</a>
   </div>
 </section>
 
@@ -260,6 +263,61 @@ const projects = [
     border-radius: 3px;
     color: var(--accent);
     font-family: 'SF Mono', 'Fira Code', 'Consolas', monospace;
+  }
+
+  .more-title {
+    font-size: 0.75rem;
+    font-weight: 500;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: var(--text-secondary);
+    margin: 2.5rem 0 0.5rem;
+  }
+
+  .more-list {
+    list-style: none;
+  }
+
+  .more-item {
+    display: flex;
+    gap: 1rem;
+    align-items: baseline;
+    padding: 0.6rem 0;
+    border-bottom: 1px solid var(--border);
+    color: inherit;
+    transition: background-color 0.2s ease;
+  }
+
+  .more-item:hover {
+    background-color: var(--bg-secondary);
+  }
+
+  .more-name {
+    font-weight: 600;
+    color: var(--text-primary);
+    min-width: 15rem;
+  }
+
+  .more-description {
+    font-size: 0.875rem;
+    color: var(--text-secondary);
+  }
+
+  .all-link {
+    display: inline-block;
+    margin-top: 1.25rem;
+    font-size: 0.9rem;
+  }
+
+  @media (max-width: 640px) {
+    .more-item {
+      flex-direction: column;
+      gap: 0;
+    }
+
+    .more-name {
+      min-width: 0;
+    }
   }
 
   @media (max-width: 480px) {
