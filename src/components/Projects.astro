@@ -49,13 +49,13 @@ const projects = [
 ];
 
 const moreProjects = [
-  { title: "Disputatio", description: "Two AI agents debate; a graph decides who won and remembers what worked.", link: "https://github.com/mohak34/disputatio" },
-  { title: "Agent Forge", description: "Structured research with agent teams, every step traced and logged.", link: "https://github.com/mohak34/agent-forge" },
-  { title: "Recall AI", description: "On-device semantic search for images and PDFs on your phone.", link: "https://github.com/mohak34/Recall-AI" },
-  { title: "Diabetic Retinopathy Analysis", description: "DR severity grading and lesion segmentation, 85.5% accuracy.", link: "https://github.com/mohak34/Diabetic-Retinopathy" },
-  { title: "Temporal Graph Networks", description: "Decay-based temporal attention for community detection and link prediction.", link: "https://github.com/mohak34/CommDec-DBTA" },
-  { title: "Plastic Debris Detection", description: "Attention U-Net segmentation of plastic debris in Sentinel-2 imagery.", link: "https://github.com/OmdenaAI/TriesteItalyChapter_PlasticDebrisDetection" }
-];
+  { name: "rebuttal", description: "Two AI agents debate; a graph decides who won and remembers what worked.", stack: "typescript", link: "https://github.com/mohak34/disputatio" },
+  { name: "agent-forge", description: "Structured research with agent teams, every step traced and logged.", stack: "python", link: "https://github.com/mohak34/agent-forge" },
+  { name: "recall-ai", description: "On-device semantic search for images and PDFs on your phone.", stack: "react native", link: "https://github.com/mohak34/Recall-AI" },
+  { name: "diabetic-retinopathy", description: "DR severity grading and lesion segmentation, 85.5% accuracy.", stack: "pytorch", link: "https://github.com/mohak34/Diabetic-Retinopathy" },
+  { name: "temporal-graph-networks", description: "Decay-based temporal attention for community detection and link prediction.", stack: "pytorch", link: "https://github.com/mohak34/CommDec-DBTA" },
+  { name: "plastic-debris-detection", description: "Attention U-Net segmentation of plastic debris in Sentinel-2 imagery.", stack: "u-net", link: "https://github.com/OmdenaAI/TriesteItalyChapter_PlasticDebrisDetection" }
+]
 ---
 
 <section class="section projects">
@@ -102,18 +102,25 @@ const moreProjects = [
         </a>
       ))}
     </div>
-    <h3 class="more-title">More</h3>
-    <ul class="more-list">
-      {moreProjects.map((project) => (
-        <li>
-          <a href={project.link} target="_blank" rel="noopener noreferrer" class="more-item">
-            <span class="more-name">{project.title}</span>
-            <span class="more-description">{project.description}</span>
-          </a>
-        </li>
-      ))}
-    </ul>
-    <a href="https://github.com/mohak34?tab=repositories" target="_blank" rel="noopener noreferrer" class="all-link">All projects on GitHub &rarr;</a>
+    <h3 class="more-title">More projects</h3>
+    <details class="terminal">
+      <summary class="terminal-bar">
+        <span><span class="terminal-path">~/projects</span> $ ls -l more/</span>
+        <span class="terminal-toggle">{moreProjects.length} projects</span>
+      </summary>
+      <ul class="ls-list">
+        {moreProjects.map((project) => (
+          <li>
+            <a href={project.link} target="_blank" rel="noopener noreferrer" class="ls-item">
+              <span class="ls-name"><span class="ls-perms">drwxr-x</span>{project.name}/</span>
+              <span class="ls-description">{project.description}</span>
+              <span class="ls-stack">{project.stack}</span>
+            </a>
+          </li>
+        ))}
+      </ul>
+    </details>
+    <a href="https://github.com/mohak34?tab=repositories" target="_blank" rel="noopener noreferrer" class="all-link">&gt; all projects on github &rarr;</a>
   </div>
 </section>
 
@@ -271,52 +278,107 @@ const moreProjects = [
     text-transform: uppercase;
     letter-spacing: 0.1em;
     color: var(--text-secondary);
-    margin: 2.5rem 0 0.5rem;
+    margin: 2.5rem 0 1rem;
   }
 
-  .more-list {
-    list-style: none;
+  .terminal {
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    overflow: hidden;
+    font-family: 'SF Mono', 'Fira Code', 'Consolas', monospace;
   }
 
-  .more-item {
+  .terminal-bar {
     display: flex;
+    justify-content: space-between;
+    gap: 1rem;
+    padding: 0.6rem 0.9rem;
+    background-color: var(--bg-secondary);
+    font-size: 0.8rem;
+    color: var(--text-secondary);
+    list-style: none;
+    cursor: pointer;
+  }
+
+  .terminal-bar::-webkit-details-marker {
+    display: none;
+  }
+
+  .terminal[open] .terminal-bar {
+    border-bottom: 1px solid var(--border);
+  }
+
+  .terminal-path {
+    color: var(--accent);
+    font-weight: 600;
+  }
+
+  .terminal-toggle::before {
+    content: '+ ';
+    color: var(--accent);
+  }
+
+  .terminal[open] .terminal-toggle::before {
+    content: '- ';
+  }
+
+  .ls-list {
+    list-style: none;
+    padding: 0.4rem 0;
+  }
+
+  .ls-item {
+    display: grid;
+    grid-template-columns: 18rem 1fr auto;
     gap: 1rem;
     align-items: baseline;
-    padding: 0.6rem 0;
-    border-bottom: 1px solid var(--border);
+    padding: 0.45rem 0.9rem;
     color: inherit;
     transition: background-color 0.2s ease;
   }
 
-  .more-item:hover {
+  .ls-item:hover {
     background-color: var(--bg-secondary);
   }
 
-  .more-name {
-    font-weight: 600;
-    color: var(--text-primary);
-    min-width: 15rem;
+  .ls-name {
+    color: var(--accent);
+    font-size: 0.85rem;
   }
 
-  .more-description {
-    font-size: 0.875rem;
+  .ls-perms {
+    color: var(--text-secondary);
+    opacity: 0.6;
+    margin-right: 0.75rem;
+  }
+
+  .ls-description {
+    font-family: var(--font-family);
+    font-size: 0.85rem;
+    color: var(--text-secondary);
+  }
+
+  .ls-stack {
+    font-size: 0.7rem;
     color: var(--text-secondary);
   }
 
   .all-link {
     display: inline-block;
     margin-top: 1.25rem;
-    font-size: 0.9rem;
+    font-family: 'SF Mono', 'Fira Code', 'Consolas', monospace;
+    font-size: 0.85rem;
   }
 
-  @media (max-width: 640px) {
-    .more-item {
-      flex-direction: column;
-      gap: 0;
+  @media (max-width: 760px) {
+    .ls-item {
+      grid-template-columns: 1fr;
+      gap: 0.1rem;
     }
 
-    .more-name {
-      min-width: 0;
+    .ls-perms,
+    .ls-stack {
+      display: none;
     }
   }
 
