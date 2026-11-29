@@ -29,42 +29,32 @@ const projects = [
     forks: notifierStats.forks
   },
   {
-    title: "Agent Forge",
-    description: "Structured research with agent teams. Ask a question, watch the plan execute step-by-step with full tracing, web search, and source fetching. Every action is logged for transparency.",
-    tech: ["Python", "Multi-agent", "Web Search", "Docker"],
-    link: "https://github.com/mohak34/agent-forge"
+    title: "quadjax",
+    description: "Quadrotor reinforcement learning in JAX. Simulator and PPO written from scratch, thousands of drones training at once on one GPU. Flies through unseen forests from a depth camera and recovers from motor failure.",
+    tech: ["JAX", "Reinforcement Learning", "PPO", "MuJoCo"],
+    link: "https://github.com/mohak34/quadjax"
   },
   {
-    title: "Recall AI",
-    description: "On-device semantic search for images and PDFs that runs entirely on your phone. AI vision captions plus vector search with no cloud dependency. Built with React Native, Cactus SDK, and sqlite-vec.",
-    tech: ["React Native", "Expo", "On-device AI", "Vector Search"],
-    link: "https://github.com/mohak34/Recall-AI"
+    title: "FlightCause",
+    description: "Finds out why a drone crashed. Reads PX4 flight logs, reports timestamped faults like vibration, battery sag, and failsafes, and answers questions with plots as evidence.",
+    tech: ["Python", "PX4", "Robotics", "LLM"],
+    link: "https://github.com/mohak34/flightcause"
   },
   {
-    title: "Temporal Graph Networks",
-    description: "TGN with fixed and adaptive decay mechanisms for community detection and link prediction, achieving improved silhouette scores and MRR.",
-    tech: ["Graph Neural Networks", "PyTorch", "Social Network Analysis"],
-    link: "https://github.com/mohak34/CommDec-DBTA"
-  },
-  {
-    title: "Plastic Debris Detection",
-    description: "Geospatial ML pipeline using Attention U-Net for semantic segmentation of plastic debris in Sentinel-2 satellite imagery.",
-    tech: ["Satellite Imagery", "Semantic Segmentation", "U-Net", "Geospatial ML"],
-    link: "https://github.com/OmdenaAI/TriesteItalyChapter_PlasticDebrisDetection"
-  },
-  {
-    title: "Diabetic Retinopathy Analysis",
-    description: "Multi-task pipeline for DR severity classification and lesion segmentation using EfficientNetV2-S with 85.5% accuracy.",
-    tech: ["Medical Imaging", "Multi-task Learning", "EfficientNet", "PyTorch"],
-    link: "https://github.com/mohak34/Diabetic-Retinopathy"
-  },
-  {
-    title: "Indian Sign Language Recognition",
-    description: "Real-time translation of Indian Sign Language to text and speech using deep learning and MediaPipe.",
-    tech: ["Computer Vision", "Real-time Inference", "MediaPipe", "TensorFlow"],
-    link: "https://github.com/mohak34/IndianSignLanguage"
+    title: "What Survives Compression?",
+    description: "Distilling a medical vision-language model (CheXzero) into a ResNet-18 using only unlabeled chest X-rays. Keeps the teacher's AUROC with a 7.7x smaller image encoder.",
+    tech: ["PyTorch", "Knowledge Distillation", "Medical Imaging"],
+    link: "https://github.com/mohak34/medical-vlm-distillation"
   }
 ];
+
+const moreProjects = [
+  { name: "agent-forge", description: "Structured research with agent teams, every step traced and logged.", stack: "python", link: "https://github.com/mohak34/agent-forge" },
+  { name: "recall-ai", description: "On-device semantic search for images and PDFs on your phone.", stack: "react native", link: "https://github.com/mohak34/Recall-AI" },
+  { name: "diabetic-retinopathy", description: "DR severity grading and lesion segmentation, 85.5% accuracy.", stack: "pytorch", link: "https://github.com/mohak34/Diabetic-Retinopathy" },
+  { name: "temporal-graph-networks", description: "Decay-based temporal attention for community detection and link prediction.", stack: "pytorch", link: "https://github.com/mohak34/CommDec-DBTA" },
+  { name: "plastic-debris-detection", description: "Attention U-Net segmentation of plastic debris in Sentinel-2 imagery.", stack: "u-net", link: "https://github.com/OmdenaAI/TriesteItalyChapter_PlasticDebrisDetection" }
+]
 ---
 
 <section class="section projects">
@@ -111,6 +101,25 @@ const projects = [
         </a>
       ))}
     </div>
+    <h3 class="more-title">More projects</h3>
+    <details class="terminal">
+      <summary class="terminal-bar">
+        <span><span class="terminal-path">~/projects</span> $ ls -l more/</span>
+        <span class="terminal-toggle">{moreProjects.length} projects</span>
+      </summary>
+      <ul class="ls-list">
+        {moreProjects.map((project) => (
+          <li>
+            <a href={project.link} target="_blank" rel="noopener noreferrer" class="ls-item">
+              <span class="ls-name"><span class="ls-perms">drwxr-x</span>{project.name}/</span>
+              <span class="ls-description">{project.description}</span>
+              <span class="ls-stack">{project.stack}</span>
+            </a>
+          </li>
+        ))}
+      </ul>
+    </details>
+    <a href="https://github.com/mohak34?tab=repositories" target="_blank" rel="noopener noreferrer" class="all-link">&gt; all projects on github &rarr;</a>
   </div>
 </section>
 
@@ -260,6 +269,116 @@ const projects = [
     border-radius: 3px;
     color: var(--accent);
     font-family: 'SF Mono', 'Fira Code', 'Consolas', monospace;
+  }
+
+  .more-title {
+    font-size: 0.75rem;
+    font-weight: 500;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: var(--text-secondary);
+    margin: 2.5rem 0 1rem;
+  }
+
+  .terminal {
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    overflow: hidden;
+    font-family: 'SF Mono', 'Fira Code', 'Consolas', monospace;
+  }
+
+  .terminal-bar {
+    display: flex;
+    justify-content: space-between;
+    gap: 1rem;
+    padding: 0.6rem 0.9rem;
+    background-color: var(--bg-secondary);
+    font-size: 0.8rem;
+    color: var(--text-secondary);
+    list-style: none;
+    cursor: pointer;
+  }
+
+  .terminal-bar::-webkit-details-marker {
+    display: none;
+  }
+
+  .terminal[open] .terminal-bar {
+    border-bottom: 1px solid var(--border);
+  }
+
+  .terminal-path {
+    color: var(--accent);
+    font-weight: 600;
+  }
+
+  .terminal-toggle::before {
+    content: '+ ';
+    color: var(--accent);
+  }
+
+  .terminal[open] .terminal-toggle::before {
+    content: '- ';
+  }
+
+  .ls-list {
+    list-style: none;
+    padding: 0.4rem 0;
+  }
+
+  .ls-item {
+    display: grid;
+    grid-template-columns: 18rem 1fr auto;
+    gap: 1rem;
+    align-items: baseline;
+    padding: 0.45rem 0.9rem;
+    color: inherit;
+    transition: background-color 0.2s ease;
+  }
+
+  .ls-item:hover {
+    background-color: var(--bg-secondary);
+  }
+
+  .ls-name {
+    color: var(--accent);
+    font-size: 0.85rem;
+  }
+
+  .ls-perms {
+    color: var(--text-secondary);
+    opacity: 0.6;
+    margin-right: 0.75rem;
+  }
+
+  .ls-description {
+    font-family: var(--font-family);
+    font-size: 0.85rem;
+    color: var(--text-secondary);
+  }
+
+  .ls-stack {
+    font-size: 0.7rem;
+    color: var(--text-secondary);
+  }
+
+  .all-link {
+    display: inline-block;
+    margin-top: 1.25rem;
+    font-family: 'SF Mono', 'Fira Code', 'Consolas', monospace;
+    font-size: 0.85rem;
+  }
+
+  @media (max-width: 760px) {
+    .ls-item {
+      grid-template-columns: 1fr;
+      gap: 0.1rem;
+    }
+
+    .ls-perms,
+    .ls-stack {
+      display: none;
+    }
   }
 
   @media (max-width: 480px) {
