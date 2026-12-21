@@ -1,23 +1,76 @@
 ---
-const fallbackStats = { stars: 704, forks: 65 };
+const fallbackStats = { stars: 872, forks: 89, downloads: 153842 };
+const NPM_PACKAGE = "@mohak34/opencode-notifier";
+const NPM_START_DATE = "2025-12-28";
 
-async function getNotifierStats() {
+async function getGithubStats() {
   try {
-    const res = await fetch("https://api.github.com/repos/mohak34/opencode-notifier", {
-      headers: { Accept: "application/vnd.github+json" },
-    });
-    if (!res.ok) return fallbackStats;
+    const headers: Record<string, string> = {
+      Accept: "application/vnd.github+json",
+      "User-Agent": "mohak34-portfolio",
+    };
+    const token = process.env.GITHUB_TOKEN;
+    if (token) headers.Authorization = `Bearer ${token}`;
+
+    const res = await fetch("https://api.github.com/repos/mohak34/opencode-notifier", { headers });
+    if (!res.ok) {
+      console.warn(`[projects] GitHub stats fetch failed (${res.status}), using fallback`);
+      return { stars: fallbackStats.stars, forks: fallbackStats.forks };
+    }
     const data = (await res.json()) as { stargazers_count?: number; forks_count?: number };
     return {
       stars: data.stargazers_count ?? fallbackStats.stars,
       forks: data.forks_count ?? fallbackStats.forks,
     };
-  } catch {
-    return fallbackStats;
+  } catch (err) {
+    console.warn("[projects] GitHub stats fetch threw, using fallback:", err);
+    return { stars: fallbackStats.stars, forks: fallbackStats.forks };
   }
 }
 
-const notifierStats = await getNotifierStats();
+// npm's downloads/point endpoint caps ranges at 18 months, so sum 1-year chunks from publish date.
+async function getNpmDownloads() {
+  try {
+    const today = new Date().toISOString().slice(0, 10);
+    let cursor = new Date(`${NPM_START_DATE}T00:00:00Z`);
+    const endLimit = new Date(`${today}T00:00:00Z`);
+    let total = 0;
+
+    while (cursor <= endLimit) {
+      const chunkStart = cursor.toISOString().slice(0, 10);
+      const nextEnd = new Date(cursor);
+      nextEnd.setUTCFullYear(nextEnd.getUTCFullYear() + 1);
+      nextEnd.setUTCDate(nextEnd.getUTCDate() - 1);
+      const chunkEnd = (nextEnd < endLimit ? nextEnd : endLimit).toISOString().slice(0, 10);
+
+      const res = await fetch(`https://api.npmjs.org/downloads/point/${chunkStart}:${chunkEnd}/${NPM_PACKAGE}`);
+      if (!res.ok) {
+        console.warn(`[projects] npm stats fetch failed (${res.status}), using fallback`);
+        return fallbackStats.downloads;
+      }
+      const data = (await res.json()) as { downloads?: number };
+      if (typeof data.downloads !== "number") return fallbackStats.downloads;
+      total += data.downloads;
+
+      cursor = new Date(`${chunkEnd}T00:00:00Z`);
+      cursor.setUTCDate(cursor.getUTCDate() + 1);
+    }
+
+    return total > 0 ? total : fallbackStats.downloads;
+  } catch (err) {
+    console.warn("[projects] npm stats fetch threw, using fallback:", err);
+    return fallbackStats.downloads;
+  }
+}
+
+function formatCount(count: number): string {
+  if (count >= 1_000_000) return `${(count / 1_000_000).toFixed(1).replace(/\.0$/, "")}M`;
+  if (count >= 1_000) return `${(count / 1_000).toFixed(1).replace(/\.0$/, "")}k`;
+  return String(count);
+}
+
+const [githubStats, npmDownloads] = await Promise.all([getGithubStats(), getNpmDownloads()]);
+const notifierStats = { ...githubStats, downloads: npmDownloads };
 
 const projects = [
   {
@@ -26,7 +79,8 @@ const projects = [
     tech: ["TypeScript", "OpenCode Plugin", "npm Package", "Cross-platform"],
     link: "https://github.com/mohak34/opencode-notifier",
     stars: notifierStats.stars,
-    forks: notifierStats.forks
+    forks: notifierStats.forks,
+    downloads: notifierStats.downloads
   },
   {
     title: "quadjax",
@@ -73,18 +127,24 @@ const moreProjects = [
             <div class="project-content">
               <div class="project-header">
                 <h3 class="project-title">{project.title}</h3>
-                {(project.stars || project.forks) && (
+                {(project.stars || project.forks || project.downloads) && (
                   <div class="project-stats">
                     {project.stars && (
-                      <span class="stat-badge">
+                      <span class="stat-badge" title={`${project.stars.toLocaleString("en-US")} GitHub stars`}>
                         <svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="currentColor" stroke="none"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon></svg>
                         {project.stars}
                       </span>
                     )}
                     {project.forks && (
-                      <span class="stat-badge">
+                      <span class="stat-badge" title={`${project.forks.toLocaleString("en-US")} GitHub forks`}>
                         <svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="18" r="3"></circle><circle cx="6" cy="6" r="3"></circle><circle cx="18" cy="6" r="3"></circle><path d="M18 9a9 9 0 0 1-9 9"></path><path d="M6 9a9 9 0 0 0 9 9"></path></svg>
                         {project.forks}
+                      </span>
+                    )}
+                    {project.downloads && (
+                      <span class="stat-badge" title={`${project.downloads.toLocaleString("en-US")} npm downloads`}>
+                        <svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg>
+                        {formatCount(project.downloads)}
                       </span>
                     )}
                   </div>
@@ -230,6 +290,7 @@ const moreProjects = [
   .project-stats {
     display: inline-flex;
     align-items: center;
+    flex-wrap: wrap;
     gap: 0.5rem;
   }
 
